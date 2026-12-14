@@ -1,0 +1,59 @@
+{
+  "id": "apick-domain-whois-report",
+  "bin": "domain-whois-report",
+  "title": "도메인 등록 정보 보고서",
+  "description": "도메인 목록의 등록인·등록일·만료일을 뽑아 만료 임박 도메인을 관리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "domain"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/whois",
+      "params": {
+        "address": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "등록인",
+      "path": [
+        "result"
+      ],
+      "fmt": "re:등록인\\s*:\\s*(.+)"
+    },
+    {
+      "name": "등록일",
+      "path": [
+        "result"
+      ],
+      "fmt": "re:등록일\\s*:\\s*(.+)"
+    },
+    {
+      "name": "만료일",
+      "path": [
+        "result"
+      ],
+      "fmt": "re:사용 종료일\\s*:\\s*(.+)"
+    }
+  ],
+  "summary": [
+    {
+      "type": "changed",
+      "title": "등록 정보 변동"
+    }
+  ],
+  "watch": {
+    "key": [
+      "입력값"
+    ],
+    "fields": [
+      "만료일",
+      "등록인"
+    ]
+  }
+}

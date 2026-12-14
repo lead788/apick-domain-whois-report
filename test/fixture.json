@@ -1,0 +1,34 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "example.co.kr"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/whois": {
+      "result": "> query : example.co.kr\n\n# KOREAN(UTF8)\n\n도메인이름                  : example.co.kr\n등록인                      : 홍길동\n등록일                      : 2019. 03. 02.\n사용 종료일                 : 2027. 03. 02.\n",
+      "cost": 100
+    }
+  },
+  "expect": {
+    "등록인": "홍길동",
+    "만료일": "2027. 03. 02."
+  },
+  "expectedRows": [
+    {
+      "입력값": "example.co.kr",
+      "등록인": "홍길동",
+      "등록일": "2019. 03. 02.",
+      "만료일": "2027. 03. 02.",
+      "처리상태": "완료",
+      "변동": "최초 기록"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/whois"
+  ],
+  "expectedFirstParams": {
+    "address": "example.co.kr"
+  }
+}

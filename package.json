@@ -1,0 +1,25 @@
+{
+  "name": "apick-domain-whois-report",
+  "version": "1.0.0",
+  "description": "도메인 등록 정보 보고서 — 도메인 목록의 등록인·등록일·만료일을 뽑아 만료 임박 도메인을 관리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "domain-whois-report": "bin/domain-whois-report.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/domain-whois-report.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "domain",
+    "monitoring"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
